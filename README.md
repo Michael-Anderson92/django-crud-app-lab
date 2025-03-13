@@ -1,0 +1,1 @@
+# Amazon S3 Photobucket for photo uploads

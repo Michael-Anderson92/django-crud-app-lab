@@ -1,0 +1,86 @@
+.card-container {
+  padding: 0 30px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  border: 2px solid black;
+  border-radius: 10px;
+  box-shadow: 5px 5px 5px black;
+}
+
+.card-img-container img {
+  max-width: 100%; /* Prevents the image from exceeding the card's width */
+  height: auto; /* Maintains the image's aspect ratio */
+  display: block; /* Removes any inline spacing */
+  margin: 10px auto; /* Adds space between the image and the card border */
+  border-radius: 5px; /* Optional: Rounds the edges of the image slightly */
+  padding: 5px; /* Adds internal spacing around the image */
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); /* Optional: Subtle shadow for visual effect */
+}
+
+.button-group {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10px;
+}
+
+.edit-button, .delete-button {
+  padding: 5px 10px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.edit-button {
+  background-color: #4caf50; /* Green for edit */
+  color: white;
+}
+
+.delete-button {
+  background-color: #f44336; /* Red for delete */
+  color: white;
+}
+
+.edit-button:hover {
+  background-color: #45a049;
+}
+
+.delete-button:hover {
+  background-color: #d32f2f;
+}
+
+
+
+.card {
+  width: 275px;
+  margin: 10px;
+  border: var(--borders);
+  box-shadow: var(--card-box-shadow);
+}
+
+.card-content {
+  padding: 10px;
+  width: 100%;
+}
+
+.usr-img {
+  width: 100%;
+  border-radius: var(--card-border-radius);
+}
+
+.card > a {
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+.card h2 {
+  margin: 10px 0;
+  font-size: var(--font-xl);
+  text-align: center;
+}
+
+.card p {
+  margin: 5px 0;
+  font-size: var(--font-reg);
+}

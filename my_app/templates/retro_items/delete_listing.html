@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Listing</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Delete Listing</h1>
+    </header>
+
+    <main>
+        <section class="confirmation-container">
+            <h2>Are you sure you want to delete "{{ object.name }}"?</h2>
+            <p>This action cannot be undone.</p>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-actions">
+                    <button type="submit" class="btn-delete">Yes, Delete</button>
+                    <a href="{% url 'item-index' %}" class="btn-cancel">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Retro Items</p>
+    </footer>
+</body>
+</html>

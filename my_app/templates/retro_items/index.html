@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/retro_items/item-index.css' %}" />
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>Check out this cool stuff!</h1>
+</section>
+
+<section class="card-container">
+    {% for retroitem in retroitems %}
+    <div class="card">
+        <a href="{% url 'items-detail' retroitem.id %}">
+            <div class="card-content">
+                <div class="card-img-container">
+                    {% if retroitem.picture %}
+                    <img src="{{ retroitem.picture.url }}" alt="Picture of {{ retroitem.name }}">
+                    {% else %}
+                    <img src="{% static 'images/retro-furby.png' %}" alt="Picture of {{ retroitem.name }}">
+                    {% endif %}
+                    </div>
+                <h1>{{ retroitem.name }}</h1>
+                <h1>Price: {{ retroitem.price }}</h1>
+                <p>{{ retroitem.description }}</p>
+                <h2>{{ retroitem.location }}<br> California</h2>  
+                <div class="button-group">
+                    <a href="{% url 'items-edit' retroitem.id %}" class="edit-button">Edit</a>
+                    <a href="{% url 'items-delete' retroitem.id %}" class="delete-button">Delete</a>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</section>
+
+{% endblock %}
